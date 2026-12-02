@@ -1,0 +1,117 @@
+/*
+ * Tokens de design do Keep it Clean!  Direção: "Porcelana".
+ * Louça japonesa e embalagem de cosmético de luxo: branco frio, linhas finas, muito respiro,
+ * números grandes e finos. O azul é esmalte: aparece só em detalhes.
+ */
+:root {
+  /* Tipografia: Instrument Sans variável. Hierarquia por tamanho e espaço, não por peso. */
+  --fonte-titulo: 'Texto', 'Helvetica Neue', sans-serif;
+  --fonte-texto: 'Texto', 'Helvetica Neue', sans-serif;
+  --fonte-dados: 'Texto', 'Helvetica Neue', sans-serif;
+  /* Escala com razão 1,25 a partir de 15, mais um display para o número do dia */
+  --fs-micro: 0.75rem;      /* 12 */
+  --fs-legenda: 0.8125rem;  /* 13 */
+  --fs-corpo: 0.9375rem;    /* 15 */
+  --fs-destaque: 1.1875rem; /* 19 */
+  --fs-titulo: 1.5rem;      /* 24 */
+  --fs-grande: 1.875rem;    /* 30 */
+  --fs-display: 6rem;       /* 96: número do dia */
+  --lh-apertado: 0.9;
+  --lh-titulo: 1.15;
+  --lh-corpo: 1.5;
+  --peso-texto: 400;
+  --peso-enfase: 520;
+  --peso-titulo: 500;
+  --tracking-titulo: -0.02em;
+  --tracking-display: -0.03em;
+  --tracking-legenda: 0;
+  --largura-display: 88%;
+
+  /* Espaçamento em escala de 4, com respiro generoso */
+  --esp-1: 4px; --esp-2: 8px; --esp-3: 12px; --esp-4: 16px; --esp-5: 24px; --esp-6: 32px; --esp-7: 48px; --esp-8: 64px;
+  --margem-tela: 24px;
+
+  /* Forma: cantos de 12px, linhas finas, sem sombras de cartão */
+  --raio-pequeno: 6px;
+  --raio-medio: 12px;
+  --raio-grande: 20px;
+  --raio-pilula: 999px;
+  --borda: 1px;
+  --borda-foco: 1.5px;
+
+  /* Movimento: lento e macio, sem quique */
+  --dur-rapida: 140ms;
+  --dur-media: 240ms;
+  --dur-lenta: 420ms;
+  --curva-saida: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Toque */
+  --alvo-toque: 48px;
+}
+
+/* Tema claro: porcelana */
+:root, [data-tema="claro"] {
+  --cor-fundo: #F6F6F4;
+  --cor-superficie: #FCFCFB;
+  --cor-superficie-2: #EEEEEB;
+  --cor-texto: #1B1C1E;
+  --cor-texto-2: #66676A;
+  --cor-texto-3: #8E8F92;      /* só decorativo ou desativado */
+  --cor-linha: #E2E2DE;
+  --cor-acento: #2B4BDB;       /* esmalte azul */
+  --cor-sobre-acento: #FBFBFF;
+  --cor-acento-suave: #E9EDFB;
+  --cor-tinta: #1B1C1E;        /* ação principal e caixa concluída */
+  --cor-sobre-tinta: #FBFBFA;
+  --cor-sucesso: #2F6B4F;
+  --cor-alerta: #8A5D0E;
+  --cor-erro: #B3261E;
+  --cor-sobre-erro: #FBFBFA;
+  --cor-veu: rgb(27 28 30 / 0.32);
+  --pessoa-azul: #D9E1FC; --pessoa-areia: #F8E6C4; --pessoa-salvia: #D5EEDF; --pessoa-rosa: #FADAD2;
+  --pessoa-azul-forte: #2B4BDB; --pessoa-areia-forte: #C27C0E; --pessoa-salvia-forte: #2F8A5B; --pessoa-rosa-forte: #D2563F;
+  --matiz-1: #2B4BDB; --matiz-1-suave: #DEE4FB; --matiz-2: #2F8A5B; --matiz-2-suave: #D9EFE2; --matiz-3: #B26F0A; --matiz-3-suave: #F8E8C9;
+  --matiz-4: #C94E37; --matiz-4-suave: #F9DDD6; --matiz-5: #9A3F7E; --matiz-5-suave: #F3DDEB; --matiz-6: #17717F; --matiz-6-suave: #D4ECEF;
+  --sombra-flutuante: 0 12px 32px rgb(27 28 30 / 0.14);
+  color-scheme: light;
+}
+
+/* Tema escuro: porcelana à noite, superfícies sobem de luminosidade */
+[data-tema="escuro"] {
+  --cor-fundo: #121315;
+  --cor-superficie: #1A1B1E;
+  --cor-superficie-2: #232428;
+  --cor-texto: #ECECEA;
+  --cor-texto-2: #9C9DA1;
+  --cor-texto-3: #6E6F73;
+  --cor-linha: #2A2B2F;
+  --cor-acento: #8EA4FF;
+  --cor-sobre-acento: #0E1430;
+  --cor-acento-suave: #1E2442;
+  --cor-tinta: #ECECEA;
+  --cor-sobre-tinta: #121315;
+  --cor-sucesso: #7FC8A0;
+  --cor-alerta: #D9A75A;
+  --cor-erro: #F28B82;
+  --cor-sobre-erro: #121315;
+  --cor-veu: rgb(0 0 0 / 0.5);
+  --pessoa-azul: #27315C; --pessoa-areia: #43341A; --pessoa-salvia: #1B3B2A; --pessoa-rosa: #47261F;
+  --pessoa-azul-forte: #8EA4FF; --pessoa-areia-forte: #F0B95A; --pessoa-salvia-forte: #7FD0A3; --pessoa-rosa-forte: #F08A76;
+  --matiz-1: #8EA4FF; --matiz-1-suave: #25305A; --matiz-2: #7FD0A3; --matiz-2-suave: #183626; --matiz-3: #F0B95A; --matiz-3-suave: #3A2C12;
+  --matiz-4: #F08A76; --matiz-4-suave: #3E2320; --matiz-5: #E39BCB; --matiz-5-suave: #3A2233; --matiz-6: #74C7D3; --matiz-6-suave: #173439;
+  --sombra-flutuante: 0 12px 32px rgb(0 0 0 / 0.5);
+  color-scheme: dark;
+}
+:root, [data-tema="claro"] { --cor-acao-aviso: #A9B8FF; }
+[data-tema="escuro"] { --cor-acao-aviso: #2B4BDB; }
+
+/* Cores de destaque escolhidas em Aparência (o esmalte azul é o padrão) */
+[data-destaque="salvia"] { --cor-acento: #2F6B4F; --cor-acento-suave: #E2EEE6; }
+[data-destaque="ameixa"] { --cor-acento: #8A3D6B; --cor-acento-suave: #F4E4EE; }
+[data-destaque="ambar"]  { --cor-acento: #8A5D0E; --cor-acento-suave: #F5EBD8; }
+[data-destaque="salvia"][data-tema="escuro"] { --cor-acento: #8CC4A2; --cor-sobre-acento: #0F1A14; --cor-acento-suave: #1E3127; }
+[data-destaque="ameixa"][data-tema="escuro"] { --cor-acento: #E3A3C8; --cor-sobre-acento: #2A0F20; --cor-acento-suave: #3A2232; }
+[data-destaque="ambar"][data-tema="escuro"]  { --cor-acento: #E2B667; --cor-sobre-acento: #2A1C04; --cor-acento-suave: #3A2E18; }
+[data-destaque="salvia"]:not([data-tema="escuro"]) { --cor-sobre-acento: #FBFBFA; }
+[data-destaque="ameixa"]:not([data-tema="escuro"]) { --cor-sobre-acento: #FBFBFA; }
+[data-destaque="ambar"]:not([data-tema="escuro"])  { --cor-sobre-acento: #FBFBFA; }

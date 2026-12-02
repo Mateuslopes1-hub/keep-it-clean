@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108">
+  <!-- Keep it Clean! (Porcelana): seta de rodízio em traço fino em volta de um visto, com um ponto de esmalte azul. -->
+  <g fill="none" stroke="#F6F6F4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M78 47a25 25 0 1 0 1.5 14"/>
+    <path d="M80 34v13h-13"/>
+    <path d="M42 57l8 8 14-15"/>
+  </g>
+  <circle cx="80" cy="34" r="4.5" fill="#8EA4FF"/>
+</svg>

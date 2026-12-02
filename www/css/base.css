@@ -1,0 +1,44 @@
+/* Base comum a todo app do estúdio: reset, alvos de toque, foco, movimento reduzido. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  font-size: var(--fs-corpo);
+  line-height: var(--lh-corpo);
+  font-weight: var(--peso-texto);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+input, textarea, [contenteditable] { user-select: text; -webkit-user-select: text; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+img, svg { display: block; max-width: 100%; }
+
+/* Áreas seguras: o Capacitor aplica margens nas barras; as variáveis cobrem recortes e o protótipo. */
+.app {
+  min-height: 100%;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+}
+
+/* Todo elemento tocável tem pelo menos 48x48 */
+.tocavel, button, [role="button"], a { min-height: var(--alvo-toque); min-width: var(--alvo-toque); }
+
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--cor-acento); outline-offset: 2px; border-radius: var(--raio-pequeno); }
+
+.numeros { font-variant-numeric: tabular-nums; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Feedback de toque curto */
+.tocavel { transition: transform var(--dur-rapida) var(--curva-saida), background-color var(--dur-rapida); }
+.tocavel:active { transform: scale(0.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}

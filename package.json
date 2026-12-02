@@ -1,0 +1,32 @@
+{
+  "name": "keepitclean",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prototipo": "node scripts/montar-prototipo.mjs",
+    "android:config": "node scripts/preparar-android.mjs config",
+    "android:nativo": "node scripts/preparar-android.mjs nativo",
+    "icones": "node scripts/gerar-icones.mjs",
+    "pagina": "node scripts/gerar-pagina.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.0",
+    "@capacitor/app": "^7.1.0",
+    "@capacitor/core": "^7.6.0",
+    "@capacitor/preferences": "^7.0.0",
+    "@capacitor/splash-screen": "^7.0.0",
+    "@capacitor/status-bar": "^7.0.0",
+    "@capacitor/local-notifications": "^7.0.0",
+    "@capacitor/share": "^7.0.0",
+    "@capacitor/haptics": "^7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.0",
+    "sharp": "^0.35.0",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

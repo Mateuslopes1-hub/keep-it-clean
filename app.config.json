@@ -1,0 +1,38 @@
+{
+  "appId": "com.mateus.keepitclean",
+  "appName": "Keep it Clean",
+  "slug": "keepitclean",
+  "descricao": "Divisão das tarefas de limpeza da casa entre a família, com rodízio semanal e o que cada um já fez.",
+  "versionName": "1.0.0",
+  "versionCodeOffset": 0,
+  "orientacao": "portrait",
+  "cores": {
+    "fundoClaro": "#F6F6F4",
+    "fundoEscuro": "#121315",
+    "iconeFundo": "#1B1C1E",
+    "iconeTraco": "#F6F6F4"
+  },
+  "fontes": {
+    "titulo": "instrument-sans",
+    "texto": "instrument-sans",
+    "dados": ""
+  },
+  "permissoes": [
+    "android.permission.VIBRATE"
+  ],
+  "removerPermissoes": [],
+  "pluginsCapacitor": [
+    "@capacitor/app",
+    "@capacitor/status-bar",
+    "@capacitor/splash-screen",
+    "@capacitor/preferences",
+    "@capacitor/local-notifications",
+    "@capacitor/share",
+    "@capacitor/haptics"
+  ],
+  "prototipo": {
+    "slug": "b1f6d284-5648-4ddf-8889-b9144cd15741",
+    "url": "https://claude.ai/artifact/NybVovozzRBdUcV7bz57se",
+    "versao": "1796179419-1148"
+  }
+}

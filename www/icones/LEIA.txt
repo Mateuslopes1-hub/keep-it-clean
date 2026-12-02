@@ -1,0 +1,1 @@
+Ícone 192px gerado por scripts/gerar-icones.mjs.

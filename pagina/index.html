@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{NOME}} para Android</title>
+  <meta name="description" content="{{DESCRICAO}}">
+  <meta property="og:title" content="{{NOME}} para Android">
+  <meta property="og:description" content="{{DESCRICAO}}">
+  <meta property="og:image" content="icone.png">
+  <meta name="theme-color" content="{{COR_FUNDO}}">
+  <link rel="icon" href="icone.png">
+  <script>document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';</script>
+  <link rel="stylesheet" href="css/fontes.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <style>
+    /* Mesma linguagem visual do app: só variáveis de tokens.css. */
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--cor-fundo); color: var(--cor-texto); font-family: var(--fonte-texto); font-size: var(--fs-corpo); line-height: var(--lh-corpo); -webkit-font-smoothing: antialiased; }
+    main { max-width: 34rem; margin: 0 auto; padding: var(--esp-7) var(--margem-tela) var(--esp-8); }
+    .marca { display: flex; gap: var(--esp-4); align-items: center; }
+    .marca img { width: 72px; height: 72px; border-radius: 22%; box-shadow: var(--sombra-1); }
+    h1 { font-family: var(--fonte-titulo); font-weight: var(--peso-titulo); font-size: var(--fs-titulo); line-height: var(--lh-apertado); margin: 0; }
+    .versao { color: var(--cor-texto-2); font-size: var(--fs-legenda); letter-spacing: var(--tracking-legenda); text-transform: uppercase; margin-top: var(--esp-1); font-variant-numeric: tabular-nums; }
+    .descricao { font-size: var(--fs-destaque); margin: var(--esp-6) 0 var(--esp-5); max-width: 28ch; }
+    .baixar { display: flex; align-items: center; justify-content: center; gap: var(--esp-2); min-height: 56px; padding: 0 var(--esp-5); border-radius: var(--raio-medio); background: var(--cor-acento); color: var(--cor-sobre-acento); font-weight: var(--peso-enfase); text-decoration: none; font-size: var(--fs-destaque); }
+    .baixar:active { transform: scale(0.98); }
+    .baixar svg { width: 22px; height: 22px; }
+    .detalhe { color: var(--cor-texto-2); font-size: var(--fs-legenda); margin-top: var(--esp-2); text-align: center; font-variant-numeric: tabular-nums; }
+    section { margin-top: var(--esp-7); padding-top: var(--esp-5); border-top: var(--borda) solid var(--cor-linha); }
+    h2 { font-family: var(--fonte-titulo); font-size: var(--fs-destaque); font-weight: var(--peso-titulo); margin: 0 0 var(--esp-3); }
+    ol { padding-left: 1.25rem; margin: 0; }
+    ol li { margin-bottom: var(--esp-2); padding-left: var(--esp-1); }
+    .notas ul { padding-left: 1.25rem; margin: 0; }
+    .notas p { margin: 0 0 var(--esp-2); }
+    .qr { display: none; }
+    @media (min-width: 900px) and (hover: hover) {
+      .qr { display: flex; gap: var(--esp-4); align-items: center; margin-top: var(--esp-5); color: var(--cor-texto-2); font-size: var(--fs-legenda); }
+      .qr svg { width: 112px; height: 112px; background: #fff; padding: 6px; border-radius: var(--raio-pequeno); }
+    }
+    footer { margin-top: var(--esp-7); color: var(--cor-texto-2); font-size: var(--fs-legenda); }
+    a:focus-visible { outline: 2px solid var(--cor-acento); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="marca">
+      <img src="icone.png" alt="" width="72" height="72">
+      <div>
+        <h1>{{NOME}}</h1>
+        <div class="versao">Versão {{VERSAO}} · {{DATA}}</div>
+      </div>
+    </div>
+    <p class="descricao">{{DESCRICAO}}</p>
+    <a class="baixar" href="{{URL_APK}}" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+      Baixar APK
+    </a>
+    <p class="detalhe">{{TAMANHO}} · Android 8 ou superior</p>
+    <div class="qr">{{QR_SVG}}<span>Está no computador? Aponte a câmera do celular para o código e baixe direto no Android.</span></div>
+
+    <section>
+      <h2>Como instalar</h2>
+      <ol>
+        <li>Toque em <strong>Baixar APK</strong> e aguarde o download terminar.</li>
+        <li>Abra o arquivo pela notificação ou pela pasta Downloads.</li>
+        <li>Se o Android avisar que a instalação está bloqueada, toque em <strong>Configurações</strong> e ative <strong>Permitir desta fonte</strong> para o navegador que você usou. Depois volte e toque em <strong>Instalar</strong>.</li>
+        <li>Se aparecer um aviso do Play Protect, toque em <strong>Mais detalhes</strong> e em <strong>Instalar mesmo assim</strong>. O aviso aparece porque o app não está na Play Store.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Para atualizar</h2>
+      <p>Baixe de novo por esta página e instale por cima. Não precisa desinstalar: seus dados continuam no app.</p>
+    </section>
+
+    <section class="notas">
+      <h2>Novidades da versão {{VERSAO}}</h2>
+      {{NOTAS}}
+    </section>
+
+    <footer>Feito para uso pessoal. Compartilhe este link só com quem você conhece.</footer>
+  </main>
+</body>
+</html>

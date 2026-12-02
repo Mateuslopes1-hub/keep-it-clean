@@ -1,0 +1,147 @@
+# Build do APK assinado, Release no GitHub e página de download no GitHub Pages.
+# Gerado pelo android-app-studio. Secrets necessários (cadastrados na primeira publicação):
+#   KEYSTORE_BASE64 e KEYSTORE_PASSWORD (KEY_ALIAS e KEY_PASSWORD são opcionais: o padrão é o alias keepitclean e a mesma senha)
+# Variável de repositório: KEYSTORE_SHA256 (impressão digital do certificado, trava contra troca de chave)
+name: Build e publicação
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: build-android
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      tag: ${{ steps.versao.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Conferir secrets da assinatura
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'keepitclean' }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.KEYSTORE_PASSWORD }}
+        run: |
+          for v in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Secret $v ausente. A assinatura fixa é obrigatória para o app aceitar atualizações. Cadastre os secrets e rode de novo."
+              exit 1
+            fi
+          done
+
+      - name: Calcular versão
+        id: versao
+        run: |
+          NOME=$(node -p "require('./app.config.json').versionName")
+          OFFSET=$(node -p "require('./app.config.json').versionCodeOffset || 0")
+          SLUG=$(node -p "require('./app.config.json').slug")
+          CODIGO=$(( GITHUB_RUN_NUMBER + OFFSET ))
+          echo "VERSION_NAME=$NOME" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$CODIGO" >> "$GITHUB_ENV"
+          echo "APP_SLUG=$SLUG" >> "$GITHUB_ENV"
+          echo "tag=v$NOME-build.$CODIGO" >> "$GITHUB_OUTPUT"
+          echo "Versão $NOME (código $CODIGO)"
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Gerar projeto Android
+        run: |
+          node scripts/preparar-android.mjs config
+          npx cap add android
+          node scripts/gerar-icones.mjs
+          node scripts/preparar-android.mjs nativo
+          npx cap sync android
+
+      - name: Restaurar keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+
+      - name: Compilar APK assinado
+        working-directory: android
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS || 'keepitclean' }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.KEYSTORE_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Verificar assinatura
+        env:
+          ESPERADO: ${{ vars.KEYSTORE_SHA256 || '2A:4E:D6:80:9E:4C:30:1D:30:B8:5B:B3:AF:5A:EB:5A:68:97:BB:12:80:53:C7:19:34:41:B0:62:83:09:AC:B9' }}
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          test -f "$APK" || { echo "::error::APK assinado não encontrado em $APK"; ls -R android/app/build/outputs || true; exit 1; }
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs "$APK" | tee assinatura.txt
+          OBTIDO=$(grep -m1 'SHA-256 digest' assinatura.txt | awk '{print $NF}' | tr 'a-f' 'A-F')
+          if [ -n "$ESPERADO" ]; then
+            ESP=$(echo "$ESPERADO" | tr -d ':' | tr 'a-f' 'A-F')
+            if [ "$OBTIDO" != "$ESP" ]; then
+              echo "::error::O certificado mudou ($OBTIDO). Com outra chave, o Android recusa a atualização. Restaure o keystore original nos secrets."
+              exit 1
+            fi
+          fi
+          rm -f "$KEYSTORE_FILE"
+          cp "$APK" "$APP_SLUG.apk"
+          echo "APK_BYTES=$(stat -c%s "$APP_SLUG.apk")" >> "$GITHUB_ENV"
+
+      - name: Criar Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.versao.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # Reexecução do mesmo build: substitui o arquivo em vez de falhar.
+            gh release upload "$TAG" "$APP_SLUG.apk" --clobber
+          else
+            gh release create "$TAG" "$APP_SLUG.apk" \
+              --title "Versão $VERSION_NAME" \
+              --notes-file notas-da-versao.md \
+              --latest
+          fi
+
+      - name: Gerar página de download
+        run: node scripts/gerar-pagina.mjs
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  pagina:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
