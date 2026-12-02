@@ -1,6 +1,5 @@
-Primeira versão.
+Correções.
 
-- Tarefas da casa divididas entre a família, com rodízio que equilibra o esforço de cada um.
-- Tela Início com o andamento da casa, os cômodos e a sua próxima tarefa.
-- Pontos, níveis, conquistas e desafio da semana com recompensa combinada.
-- Trocas de tarefa, ausências, lista de produtos de limpeza, fotos de antes e depois e lembretes.
+- O botão de apagar do teclado voltou a funcionar em todos os campos de texto.
+- Telas não se redesenham mais enquanto você digita (avisos e sincronização esperam você terminar).
+- Toques rápidos entre telas não geram mais erros de animação.

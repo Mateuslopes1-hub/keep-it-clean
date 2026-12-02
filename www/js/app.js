@@ -55,7 +55,7 @@
   function avisar(texto, desfazer) {
     ui.toast = { texto, desfazer };
     clearTimeout(avisar.t);
-    avisar.t = setTimeout(() => { ui.toast = null; render(); }, 4500);
+    avisar.t = setTimeout(() => { ui.toast = null; renderSeLivre(); }, 4500);
   }
   function vibrar(f) { if (estado.config.vibracao) Plataforma.tocar(f || 'leve'); }
 
@@ -1014,9 +1014,20 @@
     const ce = raiz.querySelector('.celebra button'); if (ce) ce.focus();
   }
 
+  // Renders automáticos (aviso que some, sincronia) esperam o usuário terminar de digitar:
+  // recriar o campo no meio da digitação faz o teclado do Android perder o texto e o apagar não funciona.
+  let renderPendente = false;
+  const digitando = () => { const a = document.activeElement; return !!(a && raiz.contains(a) && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') && !['file', 'checkbox'].includes(a.type)); };
+  function renderSeLivre() { if (digitando()) { renderPendente = true; return; } render(); }
+  raiz.addEventListener('focusout', () => setTimeout(() => { if (renderPendente && !digitando()) { renderPendente = false; render(); } }, 0));
+
   function irPara(fn) {
     const trocar = () => { ui.toast = null; fn(); render(); window.scrollTo(0, 0); };
-    if (podeTransicao()) document.startViewTransition(trocar); else trocar();
+    if (podeTransicao()) {
+      // Toques rápidos podem pular a animação; a troca de tela acontece do mesmo jeito.
+      try { const vt = document.startViewTransition(trocar); vt.ready.catch(() => {}); vt.finished.catch(() => {}); vt.updateCallbackDone.catch(() => {}); }
+      catch (e) { trocar(); }
+    } else trocar();
   }
   function abrirFolha(f) { ui.folha = f; render(); const el = raiz.querySelector('.folha input:not([type=date]), .folha .opcao, .folha .botao--primario'); if (el) el.focus(); }
 
@@ -1258,10 +1269,10 @@
     if (c === 'meu-nome') { if (v.trim()) { eu().nome = v.trim(); persistir(); } return; }
     if (c === 'hora') { if (v) { estado.lembrete.hora = v; persistir(); agendarLembretes(); } return; }
     if (c === 'hora-noite') { if (v) { estado.lembreteNoite.hora = v; persistir(); agendarLembretes(); } return; }
-    if (c === 'recompensa') { estado.desafio.recompensa = v.trim() || estado.desafio.recompensa; persistir(); return; }
+    if (c === 'recompensa') { if (v.trim()) { estado.desafio.recompensa = v.trim(); persistir(); } return; }
     if (c === 'casa-nome') ui.entrada.casa = v;
     if (c === 'membro') ui.entrada.membros[Number(el.dataset.i)] = v;
-    if (c === 'codigo') { ui.entrada.codigo = v.toUpperCase(); el.value = ui.entrada.codigo; }
+    if (c === 'codigo') ui.entrada.codigo = v;
     if (!ui.folha) return;
     const mapa = { motivo: 'motivo', 't-nome': 'nome', 't-local': 'local', 't-diames': 'diaMes', 't-data': 'data', 'aus-de': 'de', 'aus-ate': 'ate', 'aus-motivo': 'motivo', 'nm-nome': 'nome' };
     if (mapa[c]) ui.folha[mapa[c]] = v;
@@ -1312,7 +1323,7 @@
 
   function iniciarSincronia() {
     if (!window.Sincronia || !Sincronia.disponivel() || !estado.casa || !estado.casa.id) return;
-    Sincronia.iniciar(estado, () => { D.configurar(estado.config); D.salvar(estado); agendarLembretes(); if (!ui.folha) render(); }, () => { if (!ui.folha) render(); });
+    Sincronia.iniciar(estado, () => { D.configurar(estado.config); D.salvar(estado); agendarLembretes(); if (!ui.folha) renderSeLivre(); }, () => { if (!ui.folha) renderSeLivre(); });
   }
 
   (async function iniciar() {

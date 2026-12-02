@@ -154,8 +154,11 @@
     agendar(200);
     clearInterval(timerPuxar);
     timerPuxar = setInterval(() => { if (document.visibilityState === 'visible') puxar(); }, 30000);
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { puxar(); agendar(200); } });
-    window.addEventListener('online', () => { puxar(); agendar(200); });
+    if (!iniciar.ouvindo) {
+      iniciar.ouvindo = true;
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { puxar(); agendar(200); } });
+      window.addEventListener('online', () => { puxar(); agendar(200); });
+    }
   }
   function trocarEstado(estado) { estadoRef = estado; }
 
